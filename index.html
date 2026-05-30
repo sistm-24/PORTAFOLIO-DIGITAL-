@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edwin Guevara | Plan de Desarrollo de Carrera</title>
+  <style>
+    /* =========================================================
+       ZONA EDITABLE: TEMA PRINCIPAL DEL PORTAFOLIO
+       Aquí puedes cambiar los colores generales del diseño.
+
+       Recomendación:
+       - --cyan y --purple controlan los degradados principales.
+       - --bg, --surface y --surface-3 controlan los fondos oscuros.
+       - --white y --muted controlan el color de textos.
+
+       Ejemplo de otro tema profesional:
+       --cyan: #38bdf8;
+       --purple: #2563eb;
+       --bg: #08111f;
+       ========================================================= */
+    :root {
+      --bg: #071321;
+      --surface: #101f31;
+      --surface-2: #14283d;
+      --surface-3: #0d192a;
+      --cyan: #20d4ff;
+      --blue: #4c80ff;
+      --purple: #a855f7;
+      --amber: #ffbd2e;
+      --green: #32d583;
+      --rose: #ff668f;
+      --white: #f5f9ff;
+      --muted: #a8bad0;
+      --line: rgba(255,255,255,.13);
+      --soft-line: rgba(255,255,255,.08);
+      --shadow: 0 24px 60px rgba(0,0,0,.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--white);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+      /* =========================================================
+         ZONA EDITABLE: FONDO GENERAL DEL PORTAFOLIO
+         Este bloque controla el fondo principal de toda la página.
+
+         Opción actual: fondo tecnológico oscuro con degradados.
+
+         Para usar una imagen de fondo:
+         1. Crea una carpeta llamada "assets" junto al HTML.
+         2. Guarda tu imagen como: assets/fondo-portafolio.jpg
+         3. Reemplaza el background actual por este ejemplo:
+
+         background:
+           linear-gradient(rgba(7,19,33,.88), rgba(7,19,33,.92)),
+           url("assets/fondo-portafolio.jpg") center/cover fixed no-repeat;
+
+         Para cambiar solo los colores, modifica los valores de abajo.
+         ========================================================= */
+      background:
+        radial-gradient(circle at 10% 5%, rgba(32,212,255,.22), transparent 28%),
+        radial-gradient(circle at 92% 14%, rgba(168,85,247,.20), transparent 28%),
+        linear-gradient(145deg, #071321 0%, #08101d 47%, #0d1829 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      /* =========================================================
+         ZONA EDITABLE: PATRÓN DE CUADRÍCULA DEL FONDO
+         Este efecto da apariencia tecnológica.
+
+         Para quitar la cuadrícula:
+         - Cambia display: none; en este bloque.
+
+         Para hacerla más notoria:
+         - Aumenta rgba(255,255,255,.037) a .06 o .08.
+         ========================================================= */
+      background-image:
+        linear-gradient(rgba(255,255,255,.037) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.037) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 94%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .topbar {
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7,19,33,.76);
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .topbar-inner {
+      width: min(1280px, 94%);
+      height: 100%;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -.035em;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: 0 14px 28px rgba(32,212,255,.22);
+      font-weight: 950;
+      letter-spacing: -.04em;
+    }
+    .brand small { display: block; color: var(--muted); font-weight: 600; letter-spacing: 0; font-size: .73rem; }
+    .top-actions { display: flex; gap: 10px; }
+    .nav-link, .print-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .nav-link:hover, .print-btn:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+
+    .hero {
+      width: min(1280px, 94%);
+      margin: 0 auto;
+      padding: 50px 0 36px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 38px;
+    }
+    .hero > div:first-child {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(32,212,255,.30);
+      background: rgba(32,212,255,.09);
+      color: #c8f7ff;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: .84rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 5.5vw, 5.3rem);
+      line-height: .97;
+      letter-spacing: -.072em;
+      margin-bottom: 20px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), #fff 48%, var(--amber));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.07rem;
+      line-height: 1.8;
+      max-width: 760px;
+      text-align: center;
+    }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+    .button.primary { background: linear-gradient(135deg, var(--cyan), var(--purple)); }
+    .button.secondary { border: 1px solid var(--line); background: rgba(255,255,255,.06); }
+    .button:hover { transform: translateY(-3px); }
+
+    .hero-board {
+      min-height: 505px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 20px;
+
+      /* =========================================================
+         ZONA EDITABLE: FONDO DE LA TARJETA PRINCIPAL
+         Puedes cambiar este degradado por una imagen técnica o industrial.
+
+         Ejemplo con imagen:
+         background:
+           linear-gradient(rgba(16,31,49,.82), rgba(16,31,49,.90)),
+           url("assets/fondo-industrial.jpg") center/cover no-repeat;
+         ========================================================= */
+      background: linear-gradient(165deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-board::before {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      right: -90px;
+      top: -90px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(32,212,255,.20), transparent 68%);
+    }
+    .window {
+      min-height: 465px;
+      border-radius: 25px;
+      border: 1px solid var(--soft-line);
+      background: var(--surface-3);
+      overflow: hidden;
+      position: relative;
+    }
+    .window-bar {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 17px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+    .window-bar span { color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .visual-header { padding: 24px 22px 15px; }
+    .visual-header h3 { font-size: 1.45rem; letter-spacing: -.04em; }
+    .visual-header p { color: var(--muted); margin-top: 7px; line-height: 1.55; }
+    .visual-flow { margin: 8px 20px 18px; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+    .flow-card {
+      padding: 11px 9px;
+      min-height: 76px;
+      border-radius: 15px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+      text-align: center;
+    }
+    .flow-card b { display: block; color: var(--cyan); font-size: .70rem; text-transform: uppercase; margin-bottom: 5px; }
+    .flow-card span { color: #dbe7f6; font-size: .82rem; line-height: 1.35; font-weight: 650; }
+    .flow-arrow { color: var(--cyan); font-weight: 900; }
+    .code-panel {
+      margin: 0 20px;
+      border-radius: 16px;
+      background: rgba(1,8,18,.70);
+      border: 1px solid var(--soft-line);
+      padding: 16px;
+      color: #b6cae6;
+      font: 500 .8rem/1.75 Consolas, "Courier New", monospace;
+    }
+    .code-panel .cyan { color: var(--cyan); }
+    .code-panel .purple { color: #d2a7ff; }
+    .code-panel .green { color: var(--green); }
+    .status-row { padding: 17px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .status {
+      padding: 11px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+      border-radius: 13px;
+    }
+    .status strong { display: block; font-size: 1.13rem; }
+    .status small { color: var(--muted); font-size: .72rem; }
+
+    .summary {
+      width: min(1280px, 94%);
+      margin: 0 auto 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .metric {
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.065);
+      overflow: hidden;
+      position: relative;
+    }
+    .metric::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      bottom: -42px;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(32,212,255,.17), transparent 68%);
+    }
+    .metric label { color: var(--muted); font-size: .83rem; font-weight: 700; }
+    .metric strong { display: block; font-size: 2.2rem; line-height: 1; margin: 10px 0 7px; letter-spacing: -.055em; }
+    .metric span { color: #d4e3f6; font-size: .83rem; }
+
+    .workspace {
+      width: min(1280px, 94%);
+      margin: 0 auto 42px;
+      display: grid;
+      grid-template-columns: 326px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 92px;
+      padding: 16px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.055));
+      box-shadow: var(--shadow);
+    }
+    .sidebar-title { padding: 9px 10px 15px; margin-bottom: 10px; border-bottom: 1px solid var(--soft-line); }
+    .sidebar-title span { color: var(--cyan); font-size: .75rem; text-transform: uppercase; font-weight: 900; letter-spacing: .1em; }
+    .sidebar-title h2 { margin-top: 6px; font-size: 1.22rem; letter-spacing: -.035em; }
+    .section-btn {
+      display: grid;
+      grid-template-columns: 47px 1fr;
+      gap: 11px;
+      align-items: center;
+      width: 100%;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 11px;
+      margin: 5px 0;
+      cursor: pointer;
+      text-align: left;
+      transition: .2s ease;
+    }
+    .section-btn:hover { background: rgba(255,255,255,.07); }
+    .section-btn.active {
+      border-color: rgba(32,212,255,.25);
+      background: linear-gradient(125deg, rgba(32,212,255,.16), rgba(168,85,247,.15));
+    }
+    .num {
+      height: 47px;
+      width: 47px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.06);
+      font-weight: 900;
+    }
+    .section-btn.active .num { background: linear-gradient(135deg, var(--cyan), var(--purple)); }
+    .section-btn b { display: block; font-size: .91rem; line-height: 1.28; margin-bottom: 2px; }
+    .section-btn small { color: var(--muted); line-height: 1.35; }
+    .sidebar-note {
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .82rem;
+      background: rgba(0,0,0,.14);
+      border: 1px solid var(--soft-line);
+    }
+
+    .content { min-height: 820px; }
+    .panel {
+      display: none;
+      padding: 30px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.045));
+      box-shadow: var(--shadow);
+      animation: enter .35s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes enter { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+    .panel-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .panel-number {
+      height: 68px;
+      width: 68px;
+      flex: 0 0 auto;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.22rem;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: 0 14px 34px rgba(32,212,255,.20);
+    }
+    .panel-heading h2 {
+      font-size: clamp(1.72rem, 3vw, 2.35rem);
+      letter-spacing: -.045em;
+      line-height: 1.14;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .panel-heading p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 8px auto 0;
+      max-width: 780px;
+    }
+    .cards { display: grid; gap: 14px; }
+    .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .box {
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.052);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 9px;
+      letter-spacing: -.018em;
+      text-align: center;
+    }
+    .box p, .box li { color: var(--muted); line-height: 1.67; font-size: .94rem; }
+    .box ul { list-style: none; display: grid; gap: 10px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(32,212,255,.09);
+      color: #daf9ff;
+      border: 1px solid rgba(32,212,255,.18);
+      font-weight: 700;
+      font-size: .78rem;
+    }
+    .highlight {
+      margin: 16px 0;
+      border-left: 4px solid var(--cyan);
+      background: rgba(32,212,255,.07);
+      border-radius: 0 17px 17px 0;
+      padding: 16px 18px;
+      color: #dceaff;
+      line-height: 1.75;
+    }
+    .tag {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 10px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 850;
+      background: rgba(255,189,46,.12);
+      border: 1px solid rgba(255,189,46,.22);
+      color: #ffe6a8;
+    }
+    .subheading {
+      margin: 28px auto 16px;
+      font-size: 1.26rem;
+      letter-spacing: -.026em;
+      text-align: center;
+      max-width: 780px;
+    }
+
+    .profile-header {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+      margin-bottom: 15px;
+    }
+    .avatar {
+      height: 130px;
+      width: 130px;
+      border-radius: 25px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(32,212,255,.21), rgba(168,85,247,.21));
+      border: 1px solid var(--soft-line);
+    }
+    .avatar svg { width: 100px; height: 100px; }
+    .profile-header h3 { font-size: 1.42rem; margin-bottom: 7px; letter-spacing: -.03em; text-align: center; }
+    .profile-header p { color: var(--muted); line-height: 1.68; }
+
+    /* =========================================================
+       ZONA EDITABLE: FOTO, CV Y CERTIFICADOS
+       - Para agregar una foto, coloca la imagen en una carpeta llamada assets.
+       - Ejemplo recomendado: assets/foto-perfil.jpg
+       - Para agregar tu CV: assets/CV_Edwin_Guevara.pdf
+       - Para certificados: assets/certificado_powerbi.pdf, etc.
+       ========================================================= */
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 25px;
+      display: block;
+    }
+
+    .documents-section {
+      margin-top: 18px;
+    }
+
+    .documents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .document-card {
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.052);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      transition: .2s ease;
+    }
+
+    .document-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(32,212,255,.35);
+      background: rgba(255,255,255,.075);
+    }
+
+    .document-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(32,212,255,.22), rgba(168,85,247,.20));
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 1.35rem;
+    }
+
+    .document-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .document-card p {
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .document-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(32,212,255,.10);
+      border: 1px solid rgba(32,212,255,.20);
+      color: #d7f9ff;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .document-link:hover {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff;
+    }
+
+    .skills-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 14px; margin-top: 20px; }
+    .chart-box {
+      border: 1px solid var(--soft-line);
+      border-radius: 21px;
+      background: rgba(0,0,0,.15);
+      padding: 16px;
+    }
+    .chart-box h3 { font-size: 1.03rem; margin-bottom: 5px; text-align: center; }
+    .chart-box > p { color: var(--muted); line-height: 1.5; font-size: .82rem; margin-bottom: 12px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; color: var(--muted); font-size: .8rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 12px; height: 12px; display: inline-block; border-radius: 4px; }
+    .bars { display: grid; gap: 13px; margin-top: 16px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: .83rem; color: #e5f0fe; margin-bottom: 6px; font-weight: 700; }
+    .bar-track { display: flex; gap: 5px; align-items: center; }
+    .bar-current, .bar-target { height: 9px; border-radius: 999px; }
+    .bar-current { background: var(--cyan); }
+    .bar-target { background: rgba(168,85,247,.72); }
+    .bar-stack { display: grid; gap: 5px; }
+
+    .strength { border-top: 3px solid var(--green); }
+    .improve { border-top: 3px solid var(--amber); }
+    .strength h3::before { content: "✓ "; color: var(--green); }
+    .improve h3::before { content: "↗ "; color: var(--amber); }
+
+    .goal-groups { display: grid; gap: 18px; }
+    .goal-group {
+      padding: 17px;
+      border-radius: 21px;
+      border: 1px solid var(--soft-line);
+      background: rgba(0,0,0,.12);
+    }
+    .goal-group-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+    .goal-group-header h3 { font-size: 1.1rem; text-align: center; }
+    .period {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(32,212,255,.10);
+      border: 1px solid rgba(32,212,255,.18);
+      font-size: .76rem;
+      font-weight: 850;
+      color: #d7f8ff;
+    }
+    .goal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .goal {
+      padding: 14px;
+      border-radius: 15px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+    }
+    .goal-title { display: flex; gap: 9px; align-items: start; margin-bottom: 7px; }
+    .goal-id { color: var(--cyan); font-weight: 900; }
+    .goal h4 { font-size: .94rem; line-height: 1.35; }
+    .goal p { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+    .goal .measure { margin-top: 8px; color: #d8f8ff; font-size: .78rem; font-weight: 700; }
+    .objective-chart { display: grid; gap: 13px; margin-top: 15px; }
+    .horizontal { display: grid; grid-template-columns: 100px 1fr 34px; gap: 10px; align-items: center; font-size: .86rem; }
+    .track { height: 13px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--purple)); }
+
+    .network-diagram {
+      min-height: 360px;
+      border-radius: 22px;
+      border: 1px solid var(--soft-line);
+      background: rgba(0,0,0,.13);
+      padding: 12px;
+      display: grid;
+      place-items: center;
+    }
+    .network-diagram svg { width: 100%; max-width: 510px; height: auto; }
+    .strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .strategy { border-top: 3px solid var(--cyan); }
+    .strategy strong { color: #d7f9ff; display: block; margin-top: 10px; font-size: .82rem; }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin: 18px 0;
+    }
+    .phase {
+      padding: 17px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+      border-radius: 18px;
+      position: relative;
+    }
+    .phase:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cyan);
+      font-weight: 900;
+      z-index: 2;
+    }
+    .phase b { color: var(--cyan); display: block; margin-bottom: 7px; }
+    .phase p { color: var(--muted); line-height: 1.56; font-size: .86rem; }
+    .decision-table { width: 100%; border-collapse: collapse; margin-top: 14px; overflow: hidden; border-radius: 15px; }
+    .decision-table th, .decision-table td { border-bottom: 1px solid var(--soft-line); padding: 11px 9px; text-align: left; font-size: .87rem; }
+    .decision-table th { color: #dff7ff; background: rgba(32,212,255,.08); }
+    .decision-table td { color: var(--muted); }
+    .score-dots { display: flex; gap: 4px; }
+    .score-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.14); }
+    .score-dots i.on { background: var(--cyan); }
+    .score-dots.purple i.on { background: var(--purple); }
+
+    .commitment {
+      border-left: 4px solid var(--green);
+      padding: 17px;
+      background: rgba(50,213,131,.06);
+      border-radius: 0 18px 18px 0;
+    }
+    .commitment h3 { margin-bottom: 8px; }
+    .commitment p { color: var(--muted); line-height: 1.64; }
+    .evidence { color: #d4ffe9; font-size: .83rem; font-weight: 750; margin-top: 10px; display: block; }
+    .action-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    .action-table th, .action-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--soft-line); line-height: 1.5; font-size: .87rem; }
+    .action-table th { color: #daf7ff; background: rgba(32,212,255,.08); }
+    .action-table td { color: var(--muted); }
+    .roadmap { margin-top: 17px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .milestone {
+      min-height: 114px;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+      position: relative;
+    }
+    .milestone::before { content: ""; display: block; width: 32px; height: 4px; border-radius: 99px; background: var(--cyan); margin-bottom: 10px; }
+    .milestone b { display: block; color: #eff7ff; margin-bottom: 6px; }
+    .milestone span { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .quote {
+      margin-top: 20px;
+      text-align: center;
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(130deg, rgba(32,212,255,.10), rgba(168,85,247,.09));
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1.3;
+      letter-spacing: -.03em;
+      font-weight: 700;
+    }
+
+    .executive-card {
+      margin: 0 20px;
+      border-radius: 18px;
+      background: rgba(1,8,18,.56);
+      border: 1px solid var(--soft-line);
+      padding: 18px;
+    }
+    .executive-card h4 {
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      letter-spacing: -.02em;
+      color: #f5f9ff;
+    }
+    .executive-list {
+      display: grid;
+      gap: 10px;
+    }
+    .executive-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--soft-line);
+    }
+    .executive-item b {
+      color: var(--cyan);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .executive-item span {
+      color: #dbe7f6;
+      font-size: .84rem;
+      line-height: 1.42;
+    }
+
+    footer {
+      width: min(1280px, 94%);
+      margin: 0 auto 26px;
+      padding: 20px;
+      border: 1px solid var(--soft-line);
+      background: rgba(255,255,255,.045);
+      border-radius: 21px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      line-height: 1.65;
+      font-size: .88rem;
+    }
+    footer .note { width: 100%; color: #94a9c1; }
+
+    @media (max-width: 1050px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-board { min-height: auto; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .sidebar-title { text-align: center; }
+      .sidebar nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      .section-btn { margin: 0; }
+      .cards.three, .strategy-grid, .route, .roadmap, .documents-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .top-actions .nav-link { display: none; }
+      .hero { padding-top: 30px; }
+      .visual-flow, .status-row, .summary, .cards.two, .cards.three, .goal-grid, .strategy-grid, .route, .roadmap, .documents-grid { grid-template-columns: 1fr; }
+      .visual-flow .flow-arrow, .phase:not(:last-child)::after { display: none; }
+      .profile-header { grid-template-columns: 1fr; }
+      .sidebar nav { grid-template-columns: 1fr; }
+      .panel { padding: 19px; }
+      .panel-heading { align-items: center; flex-direction: column; text-align: center; }
+    }
+    @media print {
+      body { background: white; color: #142033; }
+      body::before, .topbar, .hero-board, .sidebar, .hero-buttons { display: none; }
+      .hero { display: block; padding: 20px 0; }
+      h1 span { color: #142033; }
+      .lead, .box p, .box li, .panel-heading p, footer, .highlight, .commitment p, .action-table td, .goal p { color: #374151; }
+      .summary { grid-template-columns: repeat(4, 1fr); }
+      .metric, .panel, .box, .chart-box, .goal-group, .goal, .commitment, footer { background: white; border-color: #d7dee8; box-shadow: none; }
+      .workspace { display: block; }
+      .panel { display: block !important; margin-bottom: 22px; page-break-inside: avoid; }
+      .chip { color: #075985; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">EG</span>
+        <span>Edwin Guevara <small>Plan de Desarrollo de Carrera</small></span>
+      </a>
+      <div class="top-actions">
+        <a class="nav-link" href="#plan">Ver plan</a>
+        <button class="print-btn" type="button" onclick="window.print()">Guardar como PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Ingeniería de Sistemas e Informática · Portafolio Digital</div>
+        <h1>Plan de Desarrollo de <span>Carrera</span></h1>
+        <p class="lead">
+          Soy <strong>Edwin Guevara</strong>, estudiante de Ingeniería de Sistemas e Informática del 7.° ciclo y Técnico Electrónico Industrial. Mi propuesta profesional se enfoca en crear una empresa dedicada a la fabricación de coberturas de Aluzinc para techos de casas, integrando automatización electrónica y sistemas TI para gestionar de manera eficiente las ventas, la fabricación, el control de inventarios, la trazabilidad de pedidos y la toma de decisiones.
+        </p>
+        <div class="hero-buttons">
+          <a class="button primary" href="#plan">Explorar mi plan profesional →</a>
+          <a class="button secondary" href="#panel-3" onclick="activatePanel('panel-3')">Ver objetivos SMART</a>
+        </div>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <div class="window">
+          <div class="window-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>Portafolio Profesional | Edwin Guevara</span>
+          </div>
+          <div class="visual-header">
+            <h3>Ruta profesional</h3>
+            <p>De mi formación técnica hacia una empresa de Aluzinc automatizada.</p>
+          </div>
+          <div class="visual-flow">
+            <div class="flow-card"><b>Formación</b><span>Sistemas<br>+ Electrónica</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card"><b>Automatización</b><span>Ventas<br>+ Producción</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card"><b>Empresa</b><span>Coberturas<br>de Aluzinc</span></div>
+          </div>
+          <div class="executive-card">
+            <h4>Enfoque profesional</h4>
+            <div class="executive-list">
+              <div class="executive-item"><b>Base</b><span>Experiencia técnica, electrónica industrial y formación en Ingeniería de Sistemas.</span></div>
+              <div class="executive-item"><b>Transición</b><span>Automatización, bases de datos, software, análisis de datos y gestión industrial.</span></div>
+              <div class="executive-item"><b>Empresa</b><span>Coberturas de Aluzinc para techos, con ventas y producción automatizadas.</span></div>
+            </div>
+          </div>
+          <div class="status-row">
+            <div class="status"><strong>10</strong><small>Objetivos</small></div>
+            <div class="status"><strong>18M</strong><small>Horizonte</small></div>
+            <div class="status"><strong>TI</strong><small>Especialidad</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Indicadores principales">
+      <div class="metric"><label>Trayectoria profesional</label><strong>2 años</strong><span>Experiencia aproximada</span></div>
+      <div class="metric"><label>Objetivos definidos</label><strong>10</strong><span>Metas SMART</span></div>
+      <div class="metric"><label>Capacidades analizadas</label><strong>8</strong><span>Actual y meta</span></div>
+      <div class="metric"><label>Meta final</label><strong>Empresa</strong><span>Coberturas de Aluzinc para techos</span></div>
+    </section>
+
+    <section class="workspace" id="plan">
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span>Contenido</span>
+          <h2>Plan de Desarrollo de Carrera</h2>
+        </div>
+        <nav aria-label="Secciones del portafolio">
+          <button class="section-btn active" type="button" onclick="activatePanel('panel-1', this)"><span class="num">01</span><span><b>Datos personales y perfil profesional</b><small>Formación, experiencia y visión</small></span></button>
+          <button class="section-btn" type="button" onclick="activatePanel('panel-2', this)"><span class="num">02</span><span><b>Autoconocimiento</b><small>Fortalezas y áreas de mejora</small></span></button>
+          <button class="section-btn" type="button" onclick="activatePanel('panel-3', this)"><span class="num">03</span><span><b>Objetivos SMART</b><small>Diez metas medibles</small></span></button>
+          <button class="section-btn" type="button" onclick="activatePanel('panel-4', this)"><span class="num">04</span><span><b>Redes de contacto y networking</b><small>Estrategias de crecimiento</small></span></button>
+          <button class="section-btn" type="button" onclick="activatePanel('panel-5', this)"><span class="num">05</span><span><b>Autoempleo y crecimiento profesional</b><small>Ruta progresiva</small></span></button>
+          <button class="section-btn" type="button" onclick="activatePanel('panel-6', this)"><span class="num">06</span><span><b>Conclusiones y plan de acción</b><small>Compromisos concretos</small></span></button>
+        </nav>
+        <p class="sidebar-note">Selecciona una sección para visualizar su desarrollo. Los indicadores gráficos corresponden a una autovaloración personal utilizada para orientar mis acciones de mejora.</p>
+      </aside>
+
+      <div class="content">
+        <article class="panel active" id="panel-1">
+          <div class="panel-heading">
+            <div class="panel-number">01</div>
+            <div><h2>Datos personales y perfil profesional</h2><p>Presentación de mi formación, experiencia relevante, intereses y visión profesional.</p></div>
+          </div>
+          <div class="profile-header">
+            <div class="avatar">
+              <!-- =========================================================
+                   ZONA EDITABLE: FOTO DE PERFIL
+                   1. Crea una carpeta llamada "assets" junto a este HTML.
+                   2. Guarda tu foto como: assets/foto-perfil.jpg
+                   3. Para usar tu foto, borra el SVG de abajo y descomenta esta línea:
+
+                   <img src="assets/foto-perfil.jpg" alt="Foto profesional de Edwin Guevara" class="profile-photo">
+
+                   Recomendación:
+                   - Usa una foto cuadrada o vertical, de buena calidad.
+                   - Evita fondos cargados para que se vea profesional.
+                   ========================================================= -->
+              <svg viewBox="0 0 100 100" role="img" aria-label="Perfil profesional">
+                <circle cx="50" cy="31" r="17" fill="#e4f5ff"/>
+                <path d="M21 88c3-22 17-33 29-33s26 11 29 33" fill="#20d4ff" opacity=".85"/>
+                <path d="M31 86c4-13 14-20 19-20s15 7 19 20" fill="#a855f7" opacity=".55"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Edwin Guevara</h3>
+              <p><strong>Ingeniería de Sistemas e Informática · 7.° ciclo</strong><br>Técnico Electrónico Industrial con visión de emprendimiento industrial tecnológico.</p>
+              <div class="chip-wrap">
+                <span class="chip">Ingeniería de Sistemas</span><span class="chip">Electrónica Industrial</span><span class="chip">Automatización</span><span class="chip">Sistemas TI</span><span class="chip">Datos / BI</span><span class="chip">Producción Aluzinc</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight"><strong>Concepto profesional:</strong> mi propuesta se enfoca en crear una empresa dedicada a la fabricación de coberturas de Aluzinc para techos de casas, integrando automatización electrónica y sistemas TI para controlar ventas, fabricación, inventario, pedidos y reportes. Como estudiante de Ingeniería de Sistemas, mi visión es combinar la manufactura metálica con soluciones digitales para construir una empresa moderna, eficiente y escalable, capaz de ofrecer productos personalizados, tiempos de entrega controlados y una gestión basada en datos.</div>
+
+          <div class="cards three">
+            <div class="box"><span class="tag">Experiencia relevante</span><h3>Sistemas críticos de seguridad</h3><p>Experiencia aproximada de 2 años en instalación, mantenimiento, pruebas y documentación de sistemas DACI, agente limpio y detección temprana VESDA.</p></div>
+            <div class="box"><span class="tag">Intereses profesionales</span><h3>Manufactura digital</h3><p>Automatización industrial, sistemas de información, análisis de datos, control de producción, inventarios, trazabilidad y gestión de calidad.</p></div>
+            <div class="box"><span class="tag">Especialidad a destacar</span><h3>TI aplicada a industria</h3><p>Diseño e integración de sistemas TI para producción, inventario, mantenimiento, ventas, control de calidad digital y trazabilidad por lotes en una planta de coberturas de Aluzinc.</p></div>
+          </div>
+          <div class="highlight"><strong>Visión profesional:</strong> consolidarme como ingeniero de sistemas con enfoque industrial, integrando electrónica, automatización, software y análisis de datos para crear una empresa moderna de fabricación de coberturas de Aluzinc para techos de casas, con ventas y producción gestionadas mediante sistemas TI.</div>
+
+          <!-- =========================================================
+               ZONA EDITABLE: CV Y CERTIFICADOS
+               Coloca tus archivos en una carpeta llamada "assets".
+
+               Ejemplo de estructura:
+               /Portafolio_Digital_Plan_Carrera_Edwin.html
+               /assets/CV_Edwin_Guevara.pdf
+               /assets/certificado_powerbi.pdf
+               /assets/certificado_sql.pdf
+
+               Para cambiar un documento:
+               - Cambia el valor de href="..." en cada tarjeta.
+
+               Para agregar otro certificado:
+               - Copia una tarjeta <a class="document-card"> completa.
+               - Cambia el href, el título y la descripción.
+               ========================================================= -->
+          <div class="documents-section">
+            <h3 class="subheading">Documentos profesionales</h3>
+            <div class="documents-grid">
+              <a class="document-card" href="assets/CV_Edwin_Guevara.pdf" target="_blank" rel="noopener">
+                <div class="document-icon">📄</div>
+                <h3>Currículum Vitae</h3>
+                <p>Reemplaza este enlace por tu CV actualizado en PDF.</p>
+                <span class="document-link">Abrir CV</span>
+              </a>
+
+              <a class="document-card" href="assets/certificado_powerbi.pdf" target="_blank" rel="noopener">
+                <div class="document-icon">🏅</div>
+                <h3>Certificado Power BI</h3>
+                <p>Cambia el archivo por tu certificado real cuando lo tengas listo.</p>
+                <span class="document-link">Ver certificado</span>
+              </a>
+
+              <a class="document-card" href="assets/certificado_sql.pdf" target="_blank" rel="noopener">
+                <div class="document-icon">🗄️</div>
+                <h3>Certificado SQL</h3>
+                <p>Coloca aquí tu certificado de base de datos o curso relacionado.</p>
+                <span class="document-link">Ver certificado</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="panel-2">
+          <div class="panel-heading">
+            <div class="panel-number">02</div>
+            <div><h2>Autoconocimiento</h2><p>Reflexión sobre mis fortalezas reales y las capacidades que debo mejorar para avanzar profesionalmente.</p></div>
+          </div>
+          <h3 class="subheading">Fortalezas personales y profesionales</h3>
+          <div class="cards two">
+            <div class="box strength"><h3>Responsabilidad</h3><p>Cumplo mis tareas técnicas con orden y compromiso; esta fortaleza me permite generar confianza y entregar resultados confiables en los proyectos.</p></div>
+            <div class="box strength"><h3>Respeto</h3><p>Mantengo un trato profesional con compañeros, clientes y supervisores; esto favorece el trabajo colaborativo y una comunicación adecuada.</p></div>
+            <div class="box strength"><h3>Resiliencia</h3><p>Me adapto ante fallas, presión y cambios en campo; esta capacidad me ayuda a aprender de los problemas y buscar soluciones oportunas.</p></div>
+            <div class="box strength"><h3>Compromiso</h3><p>Asumo los objetivos del proyecto con seriedad; esto me impulsa a mejorar continuamente y concluir correctamente las actividades asignadas.</p></div>
+          </div>
+          <h3 class="subheading">Áreas de mejora y acción personal</h3>
+          <div class="cards two">
+            <div class="box improve"><h3>Mejorar mi forma de expresarme</h3><p>Practicaré comunicación profesional mediante informes y exposiciones breves para transmitir mis ideas con mayor claridad y seguridad.</p></div>
+            <div class="box improve"><h3>Ser más tolerante</h3><p>Trabajaré en escuchar antes de responder y manejar la frustración para mantener relaciones respetuosas en situaciones de presión.</p></div>
+            <div class="box improve"><h3>Ser más ordenado</h3><p>Implementaré una planificación semanal para organizar actividades académicas, laborales y personales, revisando avances periódicamente.</p></div>
+            <div class="box improve"><h3>Gestionar mi carácter asertivamente</h3><p>Desarrollaré autocontrol y comunicación asertiva para resolver desacuerdos sin afectar el clima laboral ni personal.</p></div>
+          </div>
+          <div class="skills-layout">
+            <div class="chart-box">
+              <h3>Mapa de competencias</h3>
+              <p>Escala de autovaloración de 1 a 5: nivel actual y nivel meta.</p>
+              <svg viewBox="0 0 300 290" width="100%" aria-label="Gráfico radar de competencias">
+                <g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1">
+                  <polygon points="150,128 165.6,134.4 172,150 165.6,165.6 150,172 134.4,165.6 128,150 134.4,134.4"/>
+                  <polygon points="150,106 181.1,118.9 194,150 181.1,181.1 150,194 118.9,181.1 106,150 118.9,118.9"/>
+                  <polygon points="150,84 196.7,103.3 216,150 196.7,196.7 150,216 103.3,196.7 84,150 103.3,103.3"/>
+                  <polygon points="150,62 212.2,87.8 238,150 212.2,212.2 150,238 87.8,212.2 62,150 87.8,87.8"/>
+                  <polygon points="150,40 227.8,72.2 260,150 227.8,227.8 150,260 72.2,227.8 40,150 72.2,72.2"/>
+                  <line x1="150" y1="150" x2="150" y2="40"/><line x1="150" y1="150" x2="227.8" y2="72.2"/><line x1="150" y1="150" x2="260" y2="150"/><line x1="150" y1="150" x2="227.8" y2="227.8"/><line x1="150" y1="150" x2="150" y2="260"/><line x1="150" y1="150" x2="72.2" y2="227.8"/><line x1="150" y1="150" x2="40" y2="150"/><line x1="150" y1="150" x2="72.2" y2="72.2"/>
+                </g>
+                <polygon points="150,40 227.8,72.2 238,150 212.2,212.2 150,238 87.8,212.2 62,150 72.2,72.2" fill="rgba(168,85,247,.13)" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+                <polygon points="150,62 212.2,87.8 216,150 196.7,196.7 150,194 103.3,196.7 106,150 103.3,103.3" fill="rgba(32,212,255,.18)" stroke="#20d4ff" stroke-width="2.5"/>
+                <g fill="#cad8ea" font-size="9" font-family="Arial">
+                  <text x="122" y="26">Electrónica</text><text x="226" y="64">DACI/VESDA</text><text x="261" y="153">Programación</text><text x="219" y="244">Base de datos</text><text x="121" y="278">BI / Datos</text><text x="30" y="242">Comunicación</text><text x="4" y="153">Inglés</text><text x="53" y="64">Emprendimiento</text>
+                </g>
+              </svg>
+              <div class="legend"><span><i style="background:var(--cyan)"></i>Nivel actual</span><span><i style="background:var(--purple)"></i>Meta</span></div>
+            </div>
+            <div class="chart-box">
+              <h3>Brecha de desarrollo prioritaria</h3>
+              <p>Comparación resumida para planificar mi capacitación.</p>
+              <div class="bars">
+                <div><div class="bar-label"><span>Electrónica industrial</span><span>4 → 5</span></div><div class="bar-stack"><div class="bar-current" style="width:80%"></div><div class="bar-target" style="width:100%"></div></div></div>
+                <div><div class="bar-label"><span>DACI / VESDA</span><span>4 → 5</span></div><div class="bar-stack"><div class="bar-current" style="width:80%"></div><div class="bar-target" style="width:100%"></div></div></div>
+                <div><div class="bar-label"><span>Programación</span><span>3 → 4</span></div><div class="bar-stack"><div class="bar-current" style="width:60%"></div><div class="bar-target" style="width:80%"></div></div></div>
+                <div><div class="bar-label"><span>Bases de datos</span><span>3 → 4</span></div><div class="bar-stack"><div class="bar-current" style="width:60%"></div><div class="bar-target" style="width:80%"></div></div></div>
+                <div><div class="bar-label"><span>Análisis de datos / BI</span><span>2 → 4</span></div><div class="bar-stack"><div class="bar-current" style="width:40%"></div><div class="bar-target" style="width:80%"></div></div></div>
+                <div><div class="bar-label"><span>Inglés técnico</span><span>2 → 4</span></div><div class="bar-stack"><div class="bar-current" style="width:40%"></div><div class="bar-target" style="width:80%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="panel-3">
+          <div class="panel-heading">
+            <div class="panel-number">03</div>
+            <div><h2>Objetivos SMART</h2><p>Metas específicas, medibles, alcanzables, relevantes y definidas en el tiempo para orientar mi progreso.</p></div>
+          </div>
+          <div class="goal-groups">
+            <section class="goal-group">
+              <div class="goal-group-header"><h3>Corto plazo</h3><span class="period">30 días a 4 meses · 4 objetivos</span></div>
+              <div class="goal-grid">
+                <div class="goal"><div class="goal-title"><span class="goal-id">01</span><h4>Fortalecer mi portafolio técnico-digital</h4></div><p>Documentar proyectos académicos y evidencias técnicas no confidenciales en 3 meses.</p><div class="measure">Indicador: 5 evidencias y 6 actualizaciones.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">02</span><h4>Mejorar mi comunicación profesional</h4></div><p>Practicar informes y exposiciones técnicas semanales durante 8 semanas.</p><div class="measure">Indicador: 8 guiones o presentaciones.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">03</span><h4>Actualizar mi perfil en LinkedIn</h4></div><p>Mejorar descripción, experiencia, habilidades y evidencias en 30 días.</p><div class="measure">Indicador: perfil y 5 evidencias visibles.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">04</span><h4>Reforzar mi inglés técnico</h4></div><p>Estudiar vocabulario y lectura técnica durante 4 meses.</p><div class="measure">Indicador: glosario de 120 términos.</div></div>
+              </div>
+            </section>
+            <section class="goal-group">
+              <div class="goal-group-header"><h3>Mediano plazo</h3><span class="period">5 a 6 meses · 4 objetivos</span></div>
+              <div class="goal-grid">
+                <div class="goal"><div class="goal-title"><span class="goal-id">05</span><h4>Capacitarme en análisis de datos y TI</h4></div><p>Completar cursos de Power BI y SQL en 6 meses.</p><div class="measure">Indicador: 2 certificados.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">06</span><h4>Desarrollar un sistema web de mantenimiento</h4></div><p>Construir un prototipo para equipos, mantenimientos y reportes.</p><div class="measure">Indicador: prototipo con 3 módulos.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">07</span><h4>Ampliar mi red profesional</h4></div><p>Relacionarme con profesionales de TI y seguridad electrónica en 5 meses.</p><div class="measure">Indicador: 20 contactos y bitácora.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">08</span><h4>Fortalecer mi empleabilidad</h4></div><p>Postular a posiciones alineadas con tecnología y supervisión.</p><div class="measure">Indicador: 10 postulaciones en 6 meses.</div></div>
+              </div>
+            </section>
+            <section class="goal-group">
+              <div class="goal-group-header"><h3>Largo plazo</h3><span class="period">12 a 18 meses · 2 objetivos</span></div>
+              <div class="goal-grid">
+                <div class="goal"><div class="goal-title"><span class="goal-id">09</span><h4>Diseñar el modelo de mi futura empresa de coberturas de Aluzinc</h4></div><p>Definir productos para techos de casas, clientes, proveedores, costos, maquinaria, procesos, propuesta de valor y estructura inicial de la empresa en 12 meses.</p><div class="measure">Indicador: modelo de negocio industrial documentado.</div></div>
+                <div class="goal"><div class="goal-title"><span class="goal-id">10</span><h4>Consolidar mi ruta hacia una empresa automatizada</h4></div><p>Integrar experiencia técnica, formación en TI, automatización electrónica, análisis de datos y gestión de procesos para construir la base de mi futura empresa de fabricación en 18 meses.</p><div class="measure">Indicador: 6 revisiones, 1 proyecto integrador y plan industrial actualizado.</div></div>
+              </div>
+            </section>
+          </div>
+          <div class="cards two" style="margin-top:18px;">
+            <div class="chart-box">
+              <h3>Distribución por horizonte</h3>
+              <p>Cantidad de objetivos formulados por plazo.</p>
+              <div class="objective-chart">
+                <div class="horizontal"><span>Corto plazo</span><div class="track"><div class="fill" style="width:100%"></div></div><b>4</b></div>
+                <div class="horizontal"><span>Mediano</span><div class="track"><div class="fill" style="width:100%"></div></div><b>4</b></div>
+                <div class="horizontal"><span>Largo plazo</span><div class="track"><div class="fill" style="width:50%"></div></div><b>2</b></div>
+              </div>
+            </div>
+            <div class="box">
+              <h3>Enfoque estratégico de los objetivos</h3>
+              <p>Las metas se concentran en cuatro ejes complementarios:</p>
+              <div class="chip-wrap"><span class="chip">Formación TI</span><span class="chip">Automatización</span><span class="chip">Gestión industrial</span><span class="chip">Emprendimiento</span></div>
+              <p style="margin-top:12px;">El seguimiento de los indicadores permitirá verificar avances y ajustar decisiones antes de ampliar el alcance del proyecto profesional.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="panel-4">
+          <div class="panel-heading">
+            <div class="panel-number">04</div>
+            <div><h2>Redes de contacto y estrategias de networking</h2><p>Relaciones actuales y acciones orientadas a generar aprendizaje, visibilidad y oportunidades profesionales.</p></div>
+          </div>
+          <div class="cards two">
+            <div class="network-diagram">
+              <svg viewBox="0 0 520 340" aria-label="Mapa de redes de contacto">
+                <g stroke="rgba(32,212,255,.42)" stroke-width="2">
+                  <line x1="260" y1="170" x2="130" y2="70"/><line x1="260" y1="170" x2="390" y2="70"/><line x1="260" y1="170" x2="110" y2="260"/><line x1="260" y1="170" x2="410" y2="260"/>
+                </g>
+                <g fill="#122c40" stroke="rgba(255,255,255,.16)" stroke-width="1.5">
+                  <rect x="54" y="42" width="152" height="55" rx="17"/><rect x="314" y="42" width="152" height="55" rx="17"/><rect x="38" y="237" width="168" height="55" rx="17"/><rect x="314" y="237" width="168" height="55" rx="17"/>
+                </g>
+                <rect x="191" y="125" width="138" height="92" rx="24" fill="url(#networkGradient)"/>
+                <defs><linearGradient id="networkGradient"><stop stop-color="#20d4ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                <g fill="#f5f9ff" font-family="Arial" text-anchor="middle">
+                  <text x="130" y="67" font-size="13" font-weight="700">LinkedIn</text><text x="130" y="84" font-size="10" fill="#a8bad0">Visibilidad profesional</text>
+                  <text x="390" y="67" font-size="13" font-weight="700">GitHub</text><text x="390" y="84" font-size="10" fill="#a8bad0">Proyectos digitales</text>
+                  <text x="122" y="262" font-size="13" font-weight="700">WhatsApp</text><text x="122" y="279" font-size="10" fill="#a8bad0">Coordinación</text>
+                  <text x="398" y="262" font-size="13" font-weight="700">Universidad</text><text x="398" y="279" font-size="10" fill="#a8bad0">Docentes y compañeros</text>
+                  <text x="260" y="162" font-size="15" font-weight="700">Edwin</text><text x="260" y="181" font-size="11">Red profesional</text>
+                </g>
+              </svg>
+            </div>
+            <div class="box">
+              <span class="tag">Redes actuales</span>
+              <h3>Contactos que fortalecen mi trayectoria</h3>
+              <ul>
+                <li><strong>LinkedIn:</strong> conexión con profesionales y empresas, mostrando avances, habilidades y certificaciones.</li>
+                <li><strong>GitHub:</strong> evidencia de proyectos de software, documentación y evolución digital.</li>
+                <li><strong>WhatsApp profesional:</strong> coordinación con contactos académicos y laborales.</li>
+                <li><strong>Compañeros y docentes:</strong> aprendizaje, intercambio de experiencias y oportunidades.</li>
+              </ul>
+            </div>
+          </div>
+          <h3 class="subheading">Estrategias para ampliar mi red</h3>
+          <div class="strategy-grid">
+            <div class="box strategy"><h3>LinkedIn activo</h3><p>Actualizar mi perfil y publicar avances, proyectos o certificaciones vinculadas a TI y seguridad electrónica.</p><strong>Meta: 12 publicaciones y 20 contactos · 3 meses</strong></div>
+            <div class="box strategy"><h3>Portafolio en GitHub</h3><p>Publicar proyectos académicos o prototipos de software con documentación clara y evidencia de resultados.</p><strong>Meta: 2 repositorios documentados · 6 meses</strong></div>
+            <div class="box strategy"><h3>Eventos y capacitaciones</h3><p>Asistir a webinars o charlas sobre TI, BI, automatización y seguridad electrónica.</p><strong>Meta: 3 eventos registrados · 6 meses</strong></div>
+          </div>
+        </article>
+
+        <article class="panel" id="panel-5">
+          <div class="panel-heading">
+            <div class="panel-number">05</div>
+            <div><h2>Exploración del autoempleo y crecimiento profesional</h2><p>Elección de una ruta progresiva que combina experiencia laboral actual con la preparación responsable de una planta industrial automatizada.</p></div>
+          </div>
+          <div class="highlight"><strong>Elección profesional:</strong> mi meta final es crear una empresa dedicada a la fabricación de coberturas de Aluzinc para techos de casas, con automatización electrónica y sistemas TI para ventas y fabricación. Para lograrlo, seguiré creciendo profesionalmente mientras desarrollo de forma progresiva el modelo de negocio, los procesos productivos, el sistema de gestión, la red de proveedores y la estrategia comercial. Esta ruta me permitirá emprender con mayor respaldo técnico, financiero y organizacional.</div>
+          <div class="route">
+            <div class="phase"><b>Etapa 1 · Preparación</b><p>Fortalecer formación en TI, automatización, costos, gestión de producción y procesos industriales.</p></div>
+            <div class="phase"><b>Etapa 2 · Diseño</b><p>Diseñar el modelo de planta, flujo de producción, sistema de inventario, mantenimiento y ventas.</p></div>
+            <div class="phase"><b>Etapa 3 · Empresa propia</b><p>Implementar una empresa de coberturas de Aluzinc con ventas, fabricación e inventario controlados mediante sistemas TI.</p></div>
+          </div>
+          <div class="cards two">
+            <div class="box">
+              <span class="tag">Sector de desarrollo</span>
+              <h3>Coberturas de Aluzinc para techos</h3>
+              <p>Fabricación y comercialización de coberturas metálicas de Aluzinc para techos de casas, integrando automatización electrónica, sistemas TI, control de producción, inventario y ventas.</p>
+              <h3 style="margin-top:15px;">Valor diferencial</h3>
+              <p>Mi enfoque como ingeniero de sistemas permitirá que la planta no solo produzca, sino que opere con información en tiempo real para reducir errores, controlar costos y tomar mejores decisiones.</p>
+            </div>
+            <div class="chart-box">
+              <h3>Matriz personal de decisión</h3>
+              <p>Comparación reflexiva en escala del 1 al 5.</p>
+              <table class="decision-table">
+                <thead><tr><th>Criterio</th><th>Ruta propia</th><th>Dependiente</th></tr></thead>
+                <tbody>
+                  <tr><td>Autonomía</td><td><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score-dots purple"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+                  <tr><td>Estabilidad inicial</td><td><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="score-dots purple"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+                  <tr><td>Escalabilidad</td><td><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="score-dots purple"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+                  <tr><td>Aprendizaje</td><td><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="score-dots purple"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <h3 class="subheading">Idea de empresa y acción inicial</h3>
+          <div class="cards three">
+            <div class="box"><h3>Producto principal</h3><p>Coberturas de Aluzinc para techos de casas, con medidas personalizadas, control de calidad y tiempos de entrega controlados.</p></div>
+            <div class="box"><h3>Automatización electrónica</h3><p>Procesos de fabricación automatizados mediante equipos, sensores, control de producción y mantenimiento preventivo para mejorar tiempos y reducir desperdicios.</p></div>
+            <div class="box"><h3>Sistemas TI</h3><p>Sistemas para ventas, cotizaciones, órdenes de fabricación, inventario, clientes, costos, reportes e indicadores para tomar decisiones basadas en datos.</p></div>
+          </div>
+        </article>
+
+        <article class="panel" id="panel-6">
+          <div class="panel-heading">
+            <div class="panel-number">06</div>
+            <div><h2>Conclusiones y plan de acción</h2><p>Reflexión final y compromisos medibles para convertir mi visión profesional en resultados.</p></div>
+          </div>
+          <div class="box">
+            <span class="tag">Reflexión final</span>
+            <p>Mi desarrollo profesional parte de una base técnica y se fortalece con mi formación en Ingeniería de Sistemas e Informática. Mi visión es combinar la manufactura metálica con soluciones digitales para crear una empresa dedicada a la fabricación de coberturas de Aluzinc para techos de casas. Para lograrlo, debo fortalecer software, automatización electrónica, análisis de datos, gestión de producción, ventas digitales, control de inventario, comunicación profesional, gestión comercial y planificación empresarial. Este plan convierte mi meta en una ruta medible, realista y orientada a una empresa moderna, eficiente y escalable.</p>
+          </div>
+          <h3 class="subheading">Compromisos concretos</h3>
+          <div class="cards two">
+            <div class="commitment"><h3>Compromiso 1 · Formación en datos</h3><p>Durante los próximos 6 meses completaré dos cursos certificados en Power BI y SQL e incorporaré los certificados y un ejercicio aplicado a mi portafolio digital.</p><span class="evidence">Evidencia: 2 certificados y 1 ejercicio práctico publicado.</span></div>
+            <div class="commitment"><h3>Compromiso 2 · Prototipo web</h3><p>Durante los próximos 6 meses desarrollaré un prototipo web para gestionar equipos y mantenimientos de sistemas de seguridad electrónica, documentándolo en GitHub.</p><span class="evidence">Evidencia: prototipo funcional, repositorio y capturas.</span></div>
+          </div>
+          <h3 class="subheading">Plan de acción</h3>
+          <div class="box" style="padding:0; overflow-x:auto;">
+            <table class="action-table">
+              <thead><tr><th>Acción</th><th>Indicador</th><th>Plazo</th><th>Resultado esperado</th></tr></thead>
+              <tbody>
+                <tr><td>Fortalecer portafolio técnico-digital</td><td>5 evidencias y 6 actualizaciones</td><td>3 meses</td><td>Presentación profesional sólida.</td></tr>
+                <tr><td>Completar formación Power BI y SQL</td><td>2 certificados</td><td>6 meses</td><td>Base para análisis de datos aplicado.</td></tr>
+                <tr><td>Desarrollar prototipo web</td><td>3 módulos y repositorio documentado</td><td>6 meses</td><td>Solución tecnológica demostrable.</td></tr>
+                <tr><td>Diseñar modelo de empresa de coberturas de Aluzinc</td><td>Documento inicial de productos, procesos, maquinaria, costos, ventas y clientes objetivo</td><td>12 meses</td><td>Base formal para iniciar una empresa automatizada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subheading">Hoja de ruta profesional</h3>
+          <div class="roadmap">
+            <div class="milestone"><b>0–3 meses</b><span>Portafolio, LinkedIn y práctica de comunicación.</span></div>
+            <div class="milestone"><b>4–6 meses</b><span>Certificaciones, networking y prototipo web.</span></div>
+            <div class="milestone"><b>7–12 meses</b><span>Modelo de empresa, productos, procesos, costos, ventas y clientes objetivo.</span></div>
+            <div class="milestone"><b>13–18 meses</b><span>Proyecto integrador y base operativa para una empresa automatizada.</span></div>
+          </div>
+          <div class="quote">“Mi objetivo es fabricar coberturas de Aluzinc para techos de casas, integrando automatización electrónica y sistemas TI para vender, producir y gestionar con datos.”</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Portafolio Digital · Plan de Desarrollo de Carrera</strong>
+    <span>Elaborado por Edwin Guevara · 2026</span>
+    <span class="note">Los gráficos de competencias y decisión profesional corresponden a una autovaloración personal orientada al seguimiento de mi desarrollo.</span>
+  </footer>
+
+  <script>
+    function activatePanel(panelId, button) {
+      document.querySelectorAll('.panel').forEach(function(panel) { panel.classList.remove('active'); });
+      document.querySelectorAll('.section-btn').forEach(function(btn) { btn.classList.remove('active'); });
+      var selected = document.getElementById(panelId);
+      if (selected) selected.classList.add('active');
+      if (button && button.classList.contains('section-btn')) {
+        button.classList.add('active');
+      } else {
+        var selector = '.section-btn[onclick*="' + panelId + '"]';
+        var sideButton = document.querySelector(selector);
+        if (sideButton) sideButton.classList.add('active');
+      }
+      if (window.innerWidth < 1050 && selected) {
+        selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  </script>
+</body>
+</html>
